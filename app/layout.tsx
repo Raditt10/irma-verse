@@ -5,6 +5,8 @@ import { ConfirmProvider } from "@/lib/confirm-provider";
 import AuthenticatedProviders from "@/components/ui/AuthenticatedProviders";
 import PageTransitionProvider from "@/components/ui/PageTransitionProvider";
 import { Suspense } from "react";
+import { ReactLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 
 import "./globals.css";
 
@@ -39,6 +41,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${comicNeue.variable} antialiased`}
       >
+        {/* allowNestedScroll: chat/modal scroll areas keep native scrolling */}
+        <ReactLenis root options={{ allowNestedScroll: true, anchors: true }} />
         <SessionProvider>
           <AuthenticatedProviders>
             <ConfirmProvider>
