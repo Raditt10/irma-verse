@@ -24,7 +24,6 @@ import {
   Instagram,
   LayoutGrid,
   Mail,
-  MapPin,
   MessageSquare,
   Newspaper,
   Phone,
@@ -214,45 +213,6 @@ export default function Home() {
     bulan[today.getMonth()]
   } ${today.getFullYear()}`;
 
-  const [userLocation, setUserLocation] = useState<string>("Lokasi tidak diketahui");
-  
-  useEffect(() => {
-    // Lazy load geolocation — don't block initial render
-    const loadGeolocation = () => {
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            const { latitude, longitude } = pos.coords;
-            try {
-              const res = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
-              );
-              const data = await res.json();
-              setUserLocation(
-                data.address.city ||
-                  data.address.town ||
-                  data.address.village ||
-                  data.address.state ||
-                  data.display_name ||
-                  "Lokasi ditemukan"
-              );
-            } catch {
-              setUserLocation("Lokasi ditemukan");
-            }
-          },
-          () => setUserLocation("Lokasi tidak diketahui")
-        );
-      }
-    };
-
-    // Use requestIdleCallback if available, otherwise defer with setTimeout
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(loadGeolocation);
-    } else {
-      setTimeout(loadGeolocation, 2000);
-    }
-  }, []);
-
   useEffect(() => {
     const fetchNews = async () => {
       setNewsLoading(true);
@@ -312,10 +272,6 @@ export default function Home() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <CalendarDays className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span className="text-[10px] sm:text-sm font-semibold">{tanggalStr}</span>
-          </div>
-          <div className="hidden md:flex items-center gap-2 text-white/70">
-            <MapPin className="h-4 w-4" />
-            <span className="text-sm">{userLocation}</span>
           </div>
         </div>
 
@@ -488,47 +444,71 @@ export default function Home() {
             {/* Gambar Model Khusus Mobile (Menempel di Kanan Judul) */}
             <div className="absolute right-[-1rem] sm:right-[-1.5rem] top-4 sm:top-8 flex lg:hidden justify-end pointer-events-none z-0">
               <div className="absolute inset-0 bg-emerald-400/20 blur-[50px] rounded-full pointer-events-none" />
+              <div className="relative pr-5 pb-5 -mr-5 -mb-5" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", maskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}>
               <img
                 src="/model_1.webp"
                 alt="Role model IRMA"
                 className="relative h-60 sm:h-76 w-auto object-contain opacity-90"
                 style={{ 
-                  filter: "drop-shadow(3px 3px 0px #ffffff) drop-shadow(10px 10px 0px rgba(0,0,0,0.2))",
-                  WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 95%)",
-                  maskImage: "linear-gradient(to bottom, black 70%, transparent 95%)"
+                  filter: "drop-shadow(3px 3px 0px #ffffff) drop-shadow(10px 10px 0px rgba(0,0,0,0.2))"
                 }} 
               />
+              </div>
             </div>
 
             {/* Gambar Model Desktop */}
             <div className="relative mt-8 lg:mt-0 hidden lg:flex justify-center lg:justify-end items-end z-10 lg:translate-x-8 xl:translate-x-14 2xl:translate-x-20">
                <div className="absolute inset-0 bg-emerald-400/25 blur-[90px] rounded-full pointer-events-none" />
+               <div className="relative pr-5 pb-5 -mr-5 -mb-5" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", maskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}>
                <img
                 src="/model_1.webp"
                 alt="Role model IRMA"
                 className="relative lg:h-[620px] xl:h-[700px] 2xl:h-[760px] w-auto object-contain hover:scale-105 origin-bottom transition-transform duration-500"
                 style={{ 
-                  filter: "drop-shadow(6px 6px 0px #ffffff) drop-shadow(18px 18px 0px rgba(0,0,0,0.25))",
-                  WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 95%)",
-                  maskImage: "linear-gradient(to bottom, black 70%, transparent 95%)"
+                  filter: "drop-shadow(6px 6px 0px #ffffff) drop-shadow(18px 18px 0px rgba(0,0,0,0.25))"
                 }} 
               />
+               </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Menu Icons Section - Cartoon Style */}
-      <section id="fitur" className="py-14 sm:py-20 relative bg-white overflow-hidden z-0">
+      <section id="fitur" className="py-16 sm:py-24 relative bg-emerald-50 z-0">
+        {/* Wavy edges in the section's own color so they blend into the teal page background */}
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="absolute bottom-full left-0 w-full h-6 sm:h-10 fill-emerald-50 pointer-events-none" aria-hidden="true">
+          <path d="M0,40 L0,20 Q75,0 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20 L1200,40 Z" />
+        </svg>
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="absolute top-full left-0 w-full h-6 sm:h-10 fill-emerald-50 pointer-events-none rotate-180" aria-hidden="true">
+          <path d="M0,40 L0,20 Q75,0 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20 L1200,40 Z" />
+        </svg>
+
         {/* Background decorations */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-emerald-100/40 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-teal-100/40 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-emerald-50/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          {/* Dot pattern, faded toward the center so cards stay readable */}
+          <div
+            className="absolute inset-0 opacity-60"
+            style={{
+              backgroundImage: "radial-gradient(#a7f3d0 1.5px, transparent 1.5px)",
+              backgroundSize: "22px 22px",
+              WebkitMaskImage: "radial-gradient(ellipse at center, transparent 35%, black 75%)",
+              maskImage: "radial-gradient(ellipse at center, transparent 35%, black 75%)",
+            }}
+          />
+          {/* Cartoon stickers: small and kept in the section padding on mobile so they never cover the cards */}
+          <div className="absolute top-5 left-4 w-9 h-9 rounded-xl border-2 shadow-[3px_3px_0px_0px_#064e3b] md:top-16 md:left-[6%] md:w-16 md:h-16 md:rounded-2xl md:border-[3px] md:shadow-[4px_4px_0px_0px_#064e3b] bg-yellow-200 border-emerald-900/80 -rotate-12" />
+          <div className="absolute top-12 left-14 w-5 h-5 border-2 shadow-[2px_2px_0px_0px_#064e3b] md:top-28 md:left-[11%] md:w-8 md:h-8 md:border-[3px] md:shadow-[3px_3px_0px_0px_#064e3b] rounded-full bg-emerald-300 border-emerald-900/80" />
+          <div className="absolute bottom-3 right-5 w-11 h-11 border-2 shadow-[3px_3px_0px_0px_#064e3b] md:bottom-16 md:right-[6%] md:w-20 md:h-20 md:border-[3px] md:shadow-[4px_4px_0px_0px_#064e3b] rounded-full bg-teal-200 border-emerald-900/80" />
+          <div className="absolute bottom-6 right-20 w-6 h-6 rounded-lg border-2 shadow-[2px_2px_0px_0px_#064e3b] md:bottom-36 md:right-[12%] md:w-10 md:h-10 md:rounded-xl md:border-[3px] md:shadow-[3px_3px_0px_0px_#064e3b] bg-white border-emerald-900/80 rotate-12" />
+          <Sparkles className="absolute top-6 right-5 h-7 w-7 md:top-20 md:right-[9%] md:h-10 md:w-10 text-yellow-400 stroke-[2.5px] rotate-12" />
+          <Star className="absolute bottom-4 left-5 h-7 w-7 md:bottom-24 md:left-[8%] md:h-9 md:w-9 text-emerald-400 fill-emerald-200 stroke-[2.5px] -rotate-12" />
+        </div>
 
         <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-8 sm:mb-14">
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold bg-linear-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent mb-2 sm:mb-4 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.3)] relative z-10">Apa saja yang ada?</h2>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold bg-linear-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent mb-2 sm:mb-4 drop-shadow-[2px_2px_0px_#a7f3d0] relative z-10">Apa saja yang ada?</h2>
             <p className="text-sm sm:text-lg text-slate-500 font-bold max-w-md mx-auto">Semua yang dibutuhkan untuk Kegiatan IRMA Al-Hikmah </p>
           </div>
 
@@ -729,16 +709,16 @@ export default function Home() {
 
               {/* Model 2 Cropped Image */}
               <div className="relative flex justify-center lg:justify-end items-end w-full">
+                <div className="relative pr-5 pb-5 -mr-5 -mb-5" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.2) 91%, transparent 96%)", maskImage: "linear-gradient(to bottom, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.2) 91%, transparent 96%)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}>
                 <img
                   src="/model_2.webp"
                   alt="Role Model FAQ IRMA"
                   className="relative h-[230px] xs:h-[255px] sm:h-[310px] lg:h-[480px] xl:h-[540px] 2xl:h-[600px] w-auto max-w-none lg:max-w-full object-contain object-bottom hover:scale-105 origin-bottom transition-transform duration-500 pointer-events-auto"
                   style={{
-                    filter: "drop-shadow(4px 4px 0px #ffffff) drop-shadow(12px 12px 0px rgba(0,0,0,0.2))",
-                    WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)",
-                    maskImage: "linear-gradient(to bottom, black 85%, transparent 100%)"
+                    filter: "drop-shadow(4px 4px 0px #ffffff) drop-shadow(12px 12px 0px rgba(0,0,0,0.2))"
                   }}
                 />
+                </div>
               </div>
             </div>
           </div>
