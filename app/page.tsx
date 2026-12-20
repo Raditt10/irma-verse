@@ -36,8 +36,6 @@ import {
   Users,
   Youtube,
   Zap,
-  Menu,
-  X
 } from "lucide-react";
 
 export default function Home() {
@@ -49,8 +47,6 @@ export default function Home() {
   const [stats, setStats] = useState({ totalMembers: 0, totalInstructors: 0 });
   // State untuk Galeri
   const [currentSlide, setCurrentSlide] = useState(0);
-  // State untuk Mobile Menu (Burger Menu)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Redirect instruktur ke /academy
   useEffect(() => {
@@ -289,7 +285,7 @@ export default function Home() {
             </div>
 
             {/* Cartoon Nav Pill (Desktop) */}
-            <nav className="hidden lg:flex items-center gap-2 bg-emerald-950/40 backdrop-blur-md p-1.5 rounded-full border-2 border-white/40 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]">
+            <nav className="hidden lg:flex items-center gap-2 bg-emerald-950/55 p-1.5 rounded-full border-2 border-white/40 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]">
               {[
                 { id: 'beranda', name: 'Beranda', icon: HomeIcon },
                 { id: 'galeri', name: 'Galeri Kegiatan', icon: Camera },
@@ -354,59 +350,40 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          {/* Mobile Floating Expandable Navbar (Right) */}
-          <div className="lg:hidden fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-3 z-[100]">
-            {/* The Expandable Menu Items */}
-            <div className={`flex flex-col gap-3 transition-all duration-300 origin-bottom ${
-              isMobileMenuOpen 
-                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto" 
-                : "opacity-0 scale-75 translate-y-4 pointer-events-none"
-            }`}>
-              {[
-                { id: 'beranda', icon: HomeIcon, label: 'Beranda' },
-                { id: 'galeri', icon: Camera, label: 'Galeri Kegiatan' },
-                { id: 'faq', icon: HelpCircle, label: 'Pertanyaan Umum' },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.id}
-                    href={`#${item.id}`}
-                    title={item.label}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsMobileMenuOpen(false);
-                      if (item.id === 'beranda') {
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      } else {
-                        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    className="p-3 rounded-full bg-white text-emerald-600 border-2 border-emerald-100 shadow-lg hover:bg-emerald-500 hover:text-white active:scale-90 transition-all duration-200 flex items-center justify-center"
-                  >
-                    <Icon className="h-5 w-5 stroke-[2.5px]" />
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Trigger Button (Burger / Close) */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-3.5 rounded-full text-white shadow-xl active:scale-95 transition-all duration-300 flex items-center justify-center border-2 border-white/20 ${
-                isMobileMenuOpen 
-                  ? "bg-rose-500 hover:bg-rose-600 rotate-90" 
-                  : "bg-emerald-600 hover:bg-emerald-500 rotate-0"
-              }`}
-              aria-label="Toggle navigation menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-5 w-5 stroke-[2.5px]" />
-              ) : (
-                <Menu className="h-5 w-5 stroke-[2.5px]" />
-              )}
-            </button>
-          </div>
+          {/* Mobile Bottom Bar (glass) */}
+          <nav
+            aria-label="Navigasi halaman"
+            className="lg:hidden fixed left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1 p-1.5 rounded-full bg-white/55 backdrop-blur-md backdrop-saturate-150 border-2 border-white/70 ring-1 ring-emerald-900/10 shadow-[3px_3px_0px_0px_rgba(6,78,59,0.35)]"
+            style={{ bottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
+          >
+            {[
+              { id: 'beranda', icon: HomeIcon, label: 'Beranda', short: 'Beranda' },
+              { id: 'galeri', icon: Camera, label: 'Galeri Kegiatan', short: 'Galeri' },
+              { id: 'faq', icon: HelpCircle, label: 'Pertanyaan Umum', short: 'FAQ' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-label={item.label}
+                  title={item.label}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (item.id === 'beranda') {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    } else {
+                      document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="flex flex-col items-center justify-center gap-0.5 min-w-[4.25rem] px-3 py-1.5 rounded-full text-emerald-700 hover:bg-white/60 active:bg-emerald-500 active:text-white active:scale-95 transition-all duration-150"
+                >
+                  <Icon className="h-5 w-5 stroke-[2.5px]" />
+                  <span className="text-[10px] font-bold leading-none">{item.short}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
           {/* Hero Content Area */}
           <div className="relative flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 items-center pt-4 sm:pt-8 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8">
@@ -436,14 +413,14 @@ export default function Home() {
               </div>
 
               {/* Search Bar (Berada di Bawah Logo Sekolah) */}
-              <div className="w-full max-w-md bg-white/20 rounded-2xl p-1.5 sm:p-2 border-2 border-white/20 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)] backdrop-blur-sm relative z-30">
+              <div className="w-full max-w-md bg-white/25 rounded-2xl p-1.5 sm:p-2 border-2 border-white/20 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)] relative z-30">
                 <SearchBar limitTypes={["news", "schedule"]} />
               </div>
             </div>
 
             {/* Gambar Model Khusus Mobile (Menempel di Kanan Judul) */}
             <div className="absolute right-[-1rem] sm:right-[-1.5rem] top-4 sm:top-8 flex lg:hidden justify-end pointer-events-none z-0">
-              <div className="absolute inset-0 bg-emerald-400/20 blur-[50px] rounded-full pointer-events-none" />
+              <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(52,211,153,0.2),transparent)] scale-150 rounded-full pointer-events-none" />
               <div className="relative pr-5 pb-5 -mr-5 -mb-5" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", maskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}>
               <img
                 src="/model_1.webp"
@@ -458,7 +435,7 @@ export default function Home() {
 
             {/* Gambar Model Desktop */}
             <div className="relative mt-8 lg:mt-0 hidden lg:flex justify-center lg:justify-end items-end z-10 lg:translate-x-8 xl:translate-x-14 2xl:translate-x-20">
-               <div className="absolute inset-0 bg-emerald-400/25 blur-[90px] rounded-full pointer-events-none" />
+               <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgba(52,211,153,0.25),transparent)] scale-150 rounded-full pointer-events-none" />
                <div className="relative pr-5 pb-5 -mr-5 -mb-5" style={{ WebkitMaskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", maskImage: "linear-gradient(to bottom, black 68%, rgba(0,0,0,0.75) 74%, rgba(0,0,0,0.45) 79.5%, rgba(0,0,0,0.2) 84%, rgba(0,0,0,0.07) 87%, rgba(0,0,0,0.02) 89%, transparent 90%)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}>
                <img
                 src="/model_1.webp"
@@ -546,7 +523,7 @@ export default function Home() {
             {/* Model 3 Showcase (Di Belakang Galeri, Pas di Bawah Tangan) */}
             <div className="relative z-0 flex flex-col items-center justify-end -mb-[95px] xs:-mb-[115px] sm:-mb-[142px] md:-mb-[175px] lg:-mb-[208px] xl:-mb-[232px]">
               {/* Radial ambient glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-96 md:w-[500px] h-64 sm:h-96 md:h-[500px] bg-emerald-400/25 blur-[60px] sm:blur-[90px] rounded-full pointer-events-none" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-96 md:w-[500px] h-64 sm:h-96 md:h-[500px] bg-[radial-gradient(closest-side,rgba(52,211,153,0.25),transparent)] scale-150 rounded-full pointer-events-none" />
 
               {/* Model 3 Wrapper */}
               <div className="relative flex flex-col items-center">
@@ -564,7 +541,7 @@ export default function Home() {
             {/* Gallery Frame & Controls Container */}
             <div className="relative">
               {/* Frame Kartun */}
-              <div className="relative z-10 aspect-video md:aspect-21/9 rounded-3xl sm:rounded-4xl border-4 sm:border-8 border-white/40 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] sm:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.2)] bg-emerald-950/80 backdrop-blur-sm overflow-hidden transform hover:scale-[1.01] transition-transform duration-500 group">
+              <div className="relative z-10 aspect-video md:aspect-21/9 rounded-3xl sm:rounded-4xl border-4 sm:border-8 border-white/40 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.15)] sm:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.2)] bg-emerald-950/80 overflow-hidden transform hover:scale-[1.01] transition-transform duration-500 group">
                 {/* Slides */}
                 {galleryItems.map((item, index) => (
                   <div 
@@ -615,8 +592,8 @@ export default function Home() {
               </div>
               
               {/* Corner Glows (Nempel ke Sudut Galeri) */}
-              <div className="absolute -top-6 -left-6 sm:-top-10 sm:-left-10 w-24 h-24 bg-yellow-400 rounded-full blur-xl opacity-60 animate-bounce hidden sm:block pointer-events-none z-0"></div>
-              <div className="absolute -bottom-6 -right-6 sm:-bottom-10 sm:-right-10 w-36 h-36 bg-cyan-400 rounded-full blur-2xl opacity-60 animate-pulse delay-700 hidden sm:block pointer-events-none z-0"></div>
+              <div className="absolute -top-6 -left-6 sm:-top-10 sm:-left-10 w-24 h-24 bg-[radial-gradient(closest-side,rgba(250,204,21,0.6),transparent)] scale-150 rounded-full animate-bounce hidden sm:block pointer-events-none z-0"></div>
+              <div className="absolute -bottom-6 -right-6 sm:-bottom-10 sm:-right-10 w-36 h-36 bg-[radial-gradient(closest-side,rgba(34,211,238,0.6),transparent)] scale-150 rounded-full animate-pulse delay-700 hidden sm:block pointer-events-none z-0"></div>
             </div>
           </div>
         </div>
@@ -625,8 +602,8 @@ export default function Home() {
       {/* FAQ SECTION */}
       <section id="faq" className="py-14 sm:py-24 relative overflow-hidden">
         {/* Background ambient lighting */}
-        <div className="absolute top-1/4 left-5 w-72 h-72 bg-emerald-400/20 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-400/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 left-5 w-72 h-72 bg-[radial-gradient(closest-side,rgba(52,211,153,0.2),transparent)] scale-150 rounded-full pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[radial-gradient(closest-side,rgba(34,211,238,0.2),transparent)] scale-150 rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
@@ -704,8 +681,8 @@ export default function Home() {
             {/* Right Column: Model 2 Showcase (On mobile: shifted further right; On desktop: in column 2) */}
             <div className="absolute right-[-3.5rem] xs:right-[-4.5rem] sm:right-[-3rem] bottom-0 lg:relative lg:right-auto lg:bottom-auto flex justify-end items-end pointer-events-none lg:pointer-events-auto z-0 lg:z-10 lg:translate-x-8 xl:translate-x-14 2xl:translate-x-20">
               {/* Radial ambient glow behind model */}
-              <div className="absolute bottom-6 right-0 lg:right-6 w-52 sm:w-80 lg:w-96 h-52 sm:h-80 lg:h-96 bg-emerald-400/20 blur-[70px] rounded-full pointer-events-none" />
-              <div className="absolute bottom-16 right-0 w-40 sm:w-64 lg:w-72 h-40 sm:h-64 lg:h-72 bg-yellow-300/15 blur-[60px] rounded-full pointer-events-none" />
+              <div className="absolute bottom-6 right-0 lg:right-6 w-52 sm:w-80 lg:w-96 h-52 sm:h-80 lg:h-96 bg-[radial-gradient(closest-side,rgba(52,211,153,0.2),transparent)] scale-150 rounded-full pointer-events-none" />
+              <div className="absolute bottom-16 right-0 w-40 sm:w-64 lg:w-72 h-40 sm:h-64 lg:h-72 bg-[radial-gradient(closest-side,rgba(253,224,71,0.15),transparent)] scale-150 rounded-full pointer-events-none" />
 
               {/* Model 2 Cropped Image */}
               <div className="relative flex justify-center lg:justify-end items-end w-full">
@@ -728,8 +705,8 @@ export default function Home() {
       <section className="py-16 sm:py-28 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-br from-emerald-600/40 via-teal-600/40 to-cyan-600/40" />
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-0 right-0 w-125 h-125 bg-emerald-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+          <div className="absolute top-0 left-0 w-96 h-96 bg-[radial-gradient(closest-side,rgba(255,255,255,0.05),transparent)] scale-150 rounded-full animate-pulse" />
+          <div className="absolute bottom-0 right-0 w-125 h-125 bg-[radial-gradient(closest-side,rgba(16,185,129,0.1),transparent)] scale-150 rounded-full animate-pulse" style={{ animationDelay: '1s' }} />
         </div>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
@@ -788,7 +765,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 pt-4 sm:pt-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-16 pt-4 sm:pt-6">
           <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-10 md:gap-16 mb-12">
             <div className="flex-1 flex flex-col gap-4 min-w-[280px]">
               <div className="flex items-center mb-4 hover:scale-105 transition-transform duration-300 w-fit">
