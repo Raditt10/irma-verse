@@ -618,7 +618,7 @@ export default function Home() {
           {/* 2-Column Comic Grid: Left Questions, Right Model Showcase */}
           <div className="relative flex flex-col items-start lg:grid lg:grid-cols-2 gap-2 sm:gap-4 lg:gap-8 lg:items-start">
             {/* Left Column: Comic Bubble Questions */}
-            <div className="flex flex-col gap-2 sm:gap-2.5 lg:gap-3.5 w-[62%] max-w-[250px] sm:w-[56%] sm:max-w-[330px] lg:max-w-none lg:w-full z-10 relative items-start">
+            <div className="flex flex-col gap-2.5 lg:gap-3.5 w-[54%] max-w-[210px] sm:w-[56%] sm:max-w-[330px] lg:max-w-none lg:w-full z-10 relative items-start">
               {[
                 {
                   q: "Apa itu IRMAVerse?",
@@ -652,24 +652,24 @@ export default function Home() {
                 // The wrapper pops in like a comic speech bubble; the bubble keeps its own hover transition
                 <div key={i} data-reveal="pop" className={`w-full ${faq.align}`}>
                 <div
-                  className={`group relative bg-white rounded-xl lg:rounded-2xl p-2 sm:p-2.5 lg:p-3.5 border-2 lg:border-[2.5px] border-emerald-500 shadow-[2px_2px_0px_0px_#065f46] hover:shadow-[3px_3px_0px_0px_#064e3b] hover:-translate-y-0.5 transition-all duration-300 w-full ${faq.rotation}`}
+                  className={`group relative bg-white rounded-lg sm:rounded-xl lg:rounded-2xl p-1.5 sm:p-2.5 lg:p-3.5 border-[1.5px] sm:border-2 lg:border-[2.5px] border-emerald-500 shadow-[2px_2px_0px_0px_#065f46] hover:shadow-[3px_3px_0px_0px_#064e3b] hover:-translate-y-0.5 transition-all duration-300 w-full ${faq.rotation}`}
                 >
                   {/* Comic Speech Bubble Pointer Tail */}
-                  <div className={`absolute ${faq.tail} w-2.5 h-2.5 bg-white border-b-2 border-r-2 border-emerald-500 rotate-45 z-10`} />
+                  <div className={`absolute ${faq.tail} w-2 h-2 sm:w-2.5 sm:h-2.5 bg-white border-b-[1.5px] border-r-[1.5px] sm:border-b-2 sm:border-r-2 border-emerald-500 rotate-45 z-10`} />
 
                   {/* Question Text in Comic Bubble */}
-                  <h3 className="text-[11.5px] sm:text-[12.5px] lg:text-[15px] font-black text-slate-800 leading-snug group-hover:text-emerald-700 transition-colors flex items-start gap-1 sm:gap-1.5">
+                  <h3 className="text-[10px] sm:text-[12.5px] lg:text-[15px] font-black text-slate-800 leading-tight sm:leading-snug group-hover:text-emerald-700 transition-colors flex items-start gap-1 sm:gap-1.5">
                     <span className="text-emerald-600 font-black shrink-0">Q:</span>
                     <span>{faq.q}</span>
                   </h3>
 
                   {/* Answer Bubble Box */}
-                  <div className="mt-1 bg-emerald-50/90 rounded-lg lg:rounded-xl p-1.5 sm:p-2 lg:p-2.5 border border-emerald-200/90 text-slate-700 shadow-inner">
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 mt-px inline-flex items-center justify-center w-3.5 h-3.5 lg:w-4 lg:h-4 rounded-full bg-emerald-600 text-white font-black text-[8px] lg:text-[9px] shadow-xs">
+                  <div className="mt-1 bg-emerald-50/90 rounded-md sm:rounded-lg lg:rounded-xl p-1 sm:p-2 lg:p-2.5 border border-emerald-200/90 text-slate-700 shadow-inner">
+                    <div className="flex items-start gap-1 sm:gap-1.5">
+                      <span className="shrink-0 mt-px inline-flex items-center justify-center w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4 rounded-full bg-emerald-600 text-white font-black text-[7px] sm:text-[8px] lg:text-[9px] shadow-xs">
                         A
                       </span>
-                      <p className="text-[10.5px] sm:text-[11px] lg:text-[13px] font-bold leading-snug lg:leading-relaxed text-slate-700">
+                      <p className="text-[9px] sm:text-[11px] lg:text-[13px] font-bold leading-snug lg:leading-relaxed text-slate-700">
                         {faq.a}
                       </p>
                     </div>
