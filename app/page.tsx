@@ -430,7 +430,7 @@ export default function Home() {
                 height={1626}
                 fetchPriority="high"
                 alt="Anggota IRMA Al-Hikmah menyambut pengunjung"
-                className="relative lg:h-[620px] xl:h-[700px] 2xl:h-[760px] w-auto object-contain hover:scale-105 origin-bottom transition-transform duration-500"
+                className="relative lg:h-[620px] xl:h-[700px] 2xl:h-[760px] w-auto object-contain pointer-events-none select-none"
                 style={{ 
                   filter: "drop-shadow(6px 6px 0px #ffffff) drop-shadow(18px 18px 0px rgba(0,0,0,0.25))"
                 }} 
@@ -528,7 +528,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                   alt="Anggota IRMA Al-Hikmah menunjuk galeri kegiatan"
-                  className="relative h-60 xs:h-72 sm:h-88 md:h-[440px] lg:h-[520px] xl:h-[580px] w-auto object-contain object-bottom hover:scale-105 origin-bottom transition-transform duration-500 pointer-events-auto"
+                  className="relative h-60 xs:h-72 sm:h-88 md:h-[440px] lg:h-[520px] xl:h-[580px] w-auto object-contain object-bottom pointer-events-none select-none"
                   style={{
                     filter: "drop-shadow(5px 5px 0px #ffffff) drop-shadow(15px 15px 0px rgba(0,0,0,0.22))",
                   }}
@@ -697,7 +697,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                   alt="Anggota IRMA Al-Hikmah siap menjawab pertanyaan"
-                  className="relative h-[270px] xs:h-[255px] sm:h-[330px] lg:h-[480px] xl:h-[540px] 2xl:h-[600px] w-auto max-w-none lg:max-w-full object-contain object-bottom hover:scale-105 origin-bottom transition-transform duration-500 pointer-events-auto"
+                  className="relative h-[270px] xs:h-[255px] sm:h-[330px] lg:h-[480px] xl:h-[540px] 2xl:h-[600px] w-auto max-w-none lg:max-w-full object-contain object-bottom pointer-events-none select-none"
                   style={{
                     filter: "drop-shadow(4px 4px 0px #ffffff) drop-shadow(12px 12px 0px rgba(0,0,0,0.2))"
                   }}
